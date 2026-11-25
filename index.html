@@ -88,36 +88,91 @@
       padding: 32px 40px 60px 40px;
     }
 
-    .sections-row {
-      display: flex;
-      flex-direction: row;
-      gap: 60px;
+    /* ---------- art grid ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
     }
 
-    .section {
-      flex: 1;
-      max-width: 340px;
-    }
-
-    .section-title {
-      font-size: 2em;
-      font-weight: 400;
-      color: transparent;
-      -webkit-text-stroke: 0.6px #808080;
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    .section a {
+    .gallery button {
+      all: unset;
       display: block;
-      color: #666;
-      margin-bottom: 6px;
-      font-size: 15px;
+      cursor: zoom-in;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #f2f2f2;
     }
 
-    .section a:hover {
-      color: #0000EE;
-      text-decoration: none;
+    .gallery button:focus-visible {
+      outline: 2px solid #0000EE;
+      outline-offset: 2px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);   /* the faded page behind */
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 94vh;
+      object-fit: contain;
+      display: block;
+      cursor: default;
+    }
+
+    .lightbox .close,
+    .lightbox .nav {
+      all: unset;
+      position: absolute;
+      color: #333;
+      cursor: pointer;
+      font-size: 28px;
+      line-height: 1;
+      padding: 16px;
+    }
+
+    .lightbox .close { top: 8px; right: 12px; }
+    .lightbox .prev  { left: 8px;  top: 50%; transform: translateY(-50%); }
+    .lightbox .next  { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    .lightbox .close:hover,
+    .lightbox .nav:hover { color: #0000EE; }
+
+    .lightbox .close:focus-visible,
+    .lightbox .nav:focus-visible {
+      outline: 2px solid #0000EE;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lightbox { transition: none; }
+    }
+
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     }
 
     @media (max-width: 600px) {
@@ -165,9 +220,8 @@
         padding: 20px;
       }
 
-      .section-title {
-        font-size: 1.4em;
-      }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .lightbox .nav { display: none; }
     }
   </style>
 </head>
@@ -186,29 +240,95 @@
     </a>
 
     <nav>
+      <a href="mailto:ifeelflavorful@gmail.com">ifeelflavorful@gmail.com</a>
       <a href="about.html">about</a>
       <a href="writing.html">writing</a>
-       <a href="buychriscarrollart.html">buy art</a>
+      <a href="buychriscarrollart.html">buy art</a>
       <a href="other.html">other projects</a>
     </nav>
-
-    <div class="kitty">
-      <img
-        src="https://pbs.twimg.com/media/GWiCasnWUAk31V7?format=png&name=900x900"
-        alt="kitty"
-      />
-    </div>
   </aside>
 
   <main>
-    <div class="section writing">
-      <div class="section-title">
-        my email is ifeelflavorful@gmail.com
-      </div>
+    <!--
+      TO ADD AN IMAGE: copy one <button> line below, change the src and alt.
+      Optional: add data-full="bigger-image-url" to the <img> to show a
+      higher-res version when clicked. Otherwise the src image is used.
+    -->
+    <div class="gallery" id="gallery">
+      <button type="button"><img src="https://i.ibb.co/B2wCBqLd/OLD-BIRD.png" alt="old bird"></button>
+      <button type="button"><img src="https://i.ibb.co/Psg0mb7M/open-the-castle.png" alt="open the castle"></button>
+      <button type="button"><img src="https://i.ibb.co/27xqbh1P/775307301-18553263604072737-3450905841238269849-n.jpg" alt="artwork 3"></button>
+      <button type="button"><img src="https://i.ibb.co/B28PMh57/bcc.png" alt="artwork 4"></button>
+      <button type="button"><img src="https://i.ibb.co/fVN7mvp3/IMG-0286.jpg" alt="artwork 5"></button>
+      <button type="button"><img src="https://i.ibb.co/qTmgWQZ/688608138-18528313177072737-8797121726204867328-n-1.jpg" alt="artwork 6"></button>
+      <button type="button"><img src="https://i.ibb.co/s9ny12mh/688075666-18528948454072737-2702631047018281773-n.jpg" alt="artwork 7"></button>
+      <button type="button"><img src="https://i.ibb.co/rGpbDYky/889080859-18574405174072737-3016062483653637496-n.jpg" alt="artwork 8"></button>
+      <button type="button"><img src="https://i.ibb.co/Z6jCK2CT/788639715-18556258846072737-7850098604694817733-n.jpg" alt="artwork 9"></button>
+      <button type="button"><img src="https://i.ibb.co/twZZT2Dj/image.png" alt="artwork 10"></button>
+      <button type="button"><img src="https://i.ibb.co/21TZq9wz/673155597-18524768071072737-1843968418683516874-n.jpg" alt="artwork 11"></button>
+      <button type="button"><img src="https://i.ibb.co/nqmvHDCH/take-a-joke.png" alt="take a joke"></button>
     </div>
   </main>
 
 </div>
+
+<!-- lightbox: the big image floating over the faded page -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="enlarged artwork">
+  <button class="close" id="lb-close" aria-label="close">&#x2715;</button>
+  <button class="nav prev" id="lb-prev" aria-label="previous image">&#x2039;</button>
+  <img id="lb-img" src="" alt="">
+  <button class="nav next" id="lb-next" aria-label="next image">&#x203A;</button>
+</div>
+
+<script>
+  (function () {
+    var thumbs = Array.prototype.slice.call(document.querySelectorAll('#gallery img'));
+    var box = document.getElementById('lightbox');
+    var big = document.getElementById('lb-img');
+    var current = 0;
+    var lastFocus = null;
+
+    function show(i) {
+      current = (i + thumbs.length) % thumbs.length;
+      var t = thumbs[current];
+      big.src = t.getAttribute('data-full') || t.src;
+      big.alt = t.alt;
+    }
+
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lb-close').focus();
+    }
+
+    function close() {
+      box.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    thumbs.forEach(function (img, i) {
+      img.parentNode.addEventListener('click', function () { open(i); });
+    });
+
+    // clicking the faded background closes it; clicking the image itself doesn't
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(current - 1); });
+    document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(current + 1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+  })();
+</script>
 
 </body>
 </html>
