@@ -85,16 +85,21 @@
 
     main {
       flex: 1;
+      min-width: 0;
       padding: 32px 40px 60px 40px;
     }
 
     .shop {
-      max-width: 760px;
+      max-width: 900px;
       text-transform: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 32px;
     }
 
     .shop > div {
-      margin-bottom: 60px;
+      margin-bottom: 0;
+      min-width: 0;
     }
 
     @media (max-width: 600px) {
@@ -140,6 +145,10 @@
 
       main {
         padding: 20px;
+      }
+
+      .shop {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -203,16 +212,16 @@
       "product": {
         "styles": {
           "product": {
-            "@media (min-width: 601px)": { "max-width": "100%", "margin-left": "0", "margin-bottom": "50px" },
+            "@media (min-width: 601px)": { "max-width": "100%", "margin-left": "0", "margin-bottom": "0" },
             "text-align": "left"
           },
-          "title": { "font-family": "Arial, sans-serif", "font-weight": "normal", "font-size": "26px" },
+          "title": { "font-family": "Arial, sans-serif", "font-weight": "normal", "font-size": "20px" },
           "button": btn(),
-          "price": { "font-family": "Arial, sans-serif", "font-size": "18px" },
+          "price": { "font-family": "Arial, sans-serif", "font-size": "16px" },
           "compareAt": { "font-family": "Arial, sans-serif", "font-size": "15.3px" },
           "unitPrice": { "font-family": "Arial, sans-serif", "font-size": "15.3px" }
         },
-        "layout": "horizontal",
+        "layout": "vertical",
         "contents": { "img": false, "imgWithCarousel": true, "description": true },
         "width": "100%",
         "text": { "button": "Add to cart" }
